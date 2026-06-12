@@ -1,23 +1,21 @@
-import com.fasterxml.jackson.core.JsonProcessingException;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.yaml.snakeyaml.Yaml;
-
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileWriter;
 
 public class YamlToJson
 {
     public static void main(String[] args) {
 
-        File file= new File("src/main/resources/config.yaml");
+        File file= new File("src/main/resources/clipshare_gcp.yml");
 
         if (!file.exists() || !file.isFile() || file.length() == 0) {
             throw new IllegalArgumentException("Invalid YAML file");
         }
 try {
-    FileInputStream fis = new FileInputStream("src/main/resources/config.yaml");
+    FileInputStream fis = new FileInputStream("src/main/resources/clipshare_gcp.yml");
     FileWriter writer = new FileWriter("src/main/resources/output.json");
     Yaml yaml = new Yaml();
     ObjectMapper mapper = new ObjectMapper();
